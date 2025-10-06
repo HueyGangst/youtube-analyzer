@@ -1,0 +1,12 @@
+# ARQUIVO: .gitignore
+# Ambientes Virtuais e Cache
+venv/
+__pycache__/
+*.pyc
+
+# Arquivos de Dados (Áudio temporário)
+temp/
+*.mp4
+
+# Chaves Secretas
+.env

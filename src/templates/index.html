@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Analisador de Vídeos do YouTube</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    
+    <h1>Analisador Gemini de Conteúdo do YouTube</h1>
+    <p>Cole a URL de um vídeo para transcrever o áudio e gerar um resumo com IA.</p>
+    
+    <form id="analysis-form" method="POST" action="{{ url_for('analyze') }}" onsubmit="return showLoading()">
+        <input type="text" name="video_url" placeholder="URL do YouTube" size="50" required id="video-url-input">
+        <button type="submit" id="submit-button">Analisar Vídeo</button>
+    </form>
+
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-text">
+            <span>EXECUTANDO PROCESSO...</span>
+            <span class="loading-cursor"></span>
+        </div>
+        
+        <div id="status-message">Iniciando... (0%)</div>
+        <div class="progress-bar-container">
+            <div id="progress-bar" class="progress-bar"></div>
+        </div>
+        <p style="margin-top: 20px;">O processo pode levar vários minutos para vídeos longos. Por favor, aguarde.</p>
+    </div>
+
+    <script>
+        function showLoading() {
+            const overlay = document.getElementById('loading-overlay');
+            const button = document.getElementById('submit-button');
+            const statusMessage = document.getElementById('status-message');
+            const progressBar = document.getElementById('progress-bar');
+
+            // 1. Exibe a tela de carregamento e desabilita o botão
+            overlay.style.display = 'flex'; 
+            button.disabled = true;
+            button.textContent = 'PROCESSANDO...';
+
+            // 2. Define os passos e as porcentagens simuladas
+            const steps = [
+                { status: 'FASE 1/3: Baixando áudio do YouTube (0%)', percent: 25, delay: 1000 },
+                { status: 'FASE 2/3: Áudio obtido. Iniciando transcrição com Whisper (25%)', percent: 75, delay: 5000 }, // Delay maior simula o tempo de transcrição
+                { status: 'FASE 3/3: Transcrição concluída. Enviando para o Gemini (75%)', percent: 95, delay: 2000 },
+                { status: 'ANÁLISE QUASE PRONTA... (95%)', percent: 99, delay: 1000 }
+            ];
+
+            let stepIndex = 0;
+
+            function advanceStep() {
+                if (stepIndex < steps.length) {
+                    const step = steps[stepIndex];
+                    
+                    // Atualiza o texto e a porcentagem
+                    statusMessage.textContent = step.status.replace(/\(\d+%\)/, `(${step.percent}%)`);
+                    progressBar.style.width = step.percent + '%';
+                    
+                    stepIndex++;
+                    
+                    // Agenda o próximo passo
+                    setTimeout(advanceStep, step.delay);
+                } else {
+                    // Após todos os passos, aguarda a resposta final do Flask
+                    statusMessage.textContent = 'FINALIZANDO... Aguardando resposta do servidor (100%)';
+                    progressBar.style.width = '100%';
+                }
+            }
+            
+            // Inicia o primeiro passo
+            advanceStep();
+
+            // Permite que o formulário seja enviado (RETORNA TRUE)
+            return true;
+        }
+    </script>
+
+</body>
+</html>

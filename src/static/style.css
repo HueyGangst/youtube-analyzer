@@ -1,0 +1,122 @@
+/* ARQUIVO: src/static/style.css */
+
+/* Estilo de Fundo e Fonte */
+body {
+    background-color: #000000; /* Fundo preto total */
+    color: #00ff00; /* Texto em verde neon (cor clássica de terminal) */
+    font-family: 'Courier New', monospace; /* Fonte monoespaçada para o visual retrô */
+    margin: 40px;
+    padding: 0;
+}
+
+/* Títulos */
+h1 {
+    color: #00cc00; /* Um verde um pouco mais escuro para destaque */
+    border-bottom: 2px solid #00ff00;
+    padding-bottom: 10px;
+}
+
+/* Formulário e Inputs */
+input[type="text"] {
+    background-color: #111111; /* Fundo escuro para o campo de texto */
+    color: #00ff00;
+    border: 1px solid #00ff00;
+    padding: 10px;
+    width: 80%;
+    max-width: 600px;
+    box-sizing: border-box; /* Garante que o padding não aumente o tamanho total */
+    font-size: 16px;
+    font-family: monospace;
+}
+
+/* Botão */
+button[type="submit"] {
+    background-color: #00ff00;
+    color: #000000; /* Texto preto no botão verde */
+    border: none;
+    padding: 10px 20px;
+    margin-left: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: background-color 0.3s;
+}
+
+button[type="submit"]:hover {
+    background-color: #00cc00; /* Efeito hover */
+}
+
+/* Estilo para a caixa de resumo na página de resultados */
+.summary-box {
+    background-color: #0a0a0a;
+    border: 1px solid #00ff00;
+    padding: 20px;
+    margin-top: 20px;
+    white-space: pre-wrap; /* Mantém a formatação do resumo (quebras de linha, etc.) */
+}
+
+
+/* ------------------ Loading Screen ------------------ */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.95); /* Fundo preto semi-transparente */
+    color: #00ff00;
+    font-family: 'Courier New', monospace;
+    display: none; /* Inicia oculto */
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.loading-text {
+    font-size: 1.5em;
+    margin-bottom: 20px;
+}
+
+/* Animação do cursor piscando */
+.loading-cursor {
+    animation: blink 1s step-end infinite;
+    display: inline-block;
+    width: 10px;
+    height: 1.5em; /* Altura da linha de texto */
+    background-color: #00ff00;
+    margin-left: 5px;
+    vertical-align: middle;
+}
+
+@keyframes blink {
+    from, to { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+
+/* Barra de Progresso */
+.progress-bar-container {
+    width: 80%;
+    max-width: 600px;
+    height: 20px;
+    background-color: #333333;
+    border: 1px solid #00ff00;
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%; /* Começa com 0% */
+    background-color: #00ff00;
+    transition: width 0.5s ease-in-out; /* Suaviza a animação */
+}
+
+/* Texto de Status */
+#status-message {
+    color: #00ff00;
+    font-size: 1.1em;
+    margin-top: 10px;
+    min-height: 1.1em; /* Garante que o texto de status tenha espaço */
+}

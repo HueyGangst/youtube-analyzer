@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Resumo da Análise</title>
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Resumo do Vídeo</h1>
+    <p><strong>Vídeo Analisado:</strong> <a href="{{ url }}" style="color: #00ff00;">{{ url }}</a></p>
+    
+    <h2>Resultado do Gemini:</h2>
+    
+    <div class="summary-box">
+        {{ summary }}
+    </div>
+    
+    <p><a href="{{ url_for('home') }}" style="color: #00ff00;">Analisar Outro Vídeo</a></p>
+</body>
+</html>
